@@ -110,7 +110,6 @@ export async function createUser(
 
 export async function ensureDefaultUsers(db: DB): Promise<void> {
   const defaults: Array<{ username: string; password: string; role: Role; displayName: string }> = [
-    { username: "admin", password: "admin123", role: "ADMIN", displayName: "Administrator" },
     { username: "glowny", password: "glowny123", role: "HEAD_REFEREE", displayName: "Sędzia główny" },
     { username: "sedzia1", password: "sedzia1123", role: "REFEREE", displayName: "Sędzia stół 1" },
     { username: "sedzia2", password: "sedzia2123", role: "REFEREE", displayName: "Sędzia stół 2" },

@@ -116,15 +116,15 @@ function Login() {
   const { user, setUser } = useSession();
   const navigate = useNavigate();
   const toast = useToast();
-  const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("admin123");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   if (user) return <Navigate to="/app" replace />;
 
-  async function submit(nextUser = username, nextPassword = password) {
+  async function submit() {
     try {
       const result = await api<{ token: string; user: User }>("/api/auth/login", {
         method: "POST",
-        body: JSON.stringify({ username: nextUser, password: nextPassword }),
+        body: JSON.stringify({ username, password }),
       });
       setToken(result.token);
       setUser(result.user);
@@ -133,12 +133,6 @@ function Login() {
       toast(caught instanceof Error ? caught.message : "Logowanie nie powiodło się", "error");
     }
   }
-
-  const demos = [
-    ["admin", "admin123", "Administrator"],
-    ["glowny", "glowny123", "Sędzia główny"],
-    ["sedzia1", "sedzia1123", "Sędzia"],
-  ] as const;
 
   return (
     <main className="login">
@@ -151,7 +145,6 @@ function Login() {
       >
         <p className="kicker">Panel organizatora</p>
         <h1>Wejście na turniej</h1>
-        <p className="muted">Lokalne konto hali. Hasła demonstracyjne są widoczne, bo to narzędzie na jedną salę.</p>
         <label className="field">
           Login
           <input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" />
@@ -161,13 +154,6 @@ function Login() {
           <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete="current-password" />
         </label>
         <button className="btn" type="submit">Zaloguj</button>
-        <div className="actions">
-          {demos.map(([login, pass, label]) => (
-            <button key={login} className="btn ghost small" type="button" onClick={() => void submit(login, pass)}>
-              {label}
-            </button>
-          ))}
-        </div>
       </form>
     </main>
   );

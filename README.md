@@ -22,7 +22,6 @@ Konta lokalne:
 
 | Login | Hasło | Rola |
 | --- | --- | --- |
-| admin | admin123 | administrator |
 | glowny | glowny123 | sędzia główny |
 | sedzia1 | sedzia1123 | sędzia |
 | sedzia2 | sedzia2123 | sędzia |
@@ -49,7 +48,7 @@ Vercel nie trzyma bazy. Turniej jest w MongoDB Atlas, a Vercel serwuje aplikacj�
 7. Dodaj zmienną `MONGODB_URI` z tym connection stringiem, dla Production i Preview. Opcjonalnie `MONGODB_DB=team-tournament`, jeśli nazwy nie ma w adresie.
 8. Wdróż. Pierwsze wejście tworzy kolekcje i przykładowy turniej.
 
-Adres z Vercela otwiera tablicę. Panel jest pod `/logowanie`. Konta startowe są takie same jak lokalnie (`admin` / `admin123`). Przed prawdziwym turniejem zmień hasła — strona jest wtedy publiczna w internecie.
+Adres z Vercela otwiera tablicę. Panel jest pod `/logowanie`. Konto administratora jest zapisane w bazie i nie pojawia się na ekranie logowania.
 
 ## Co da się ustawić
 
