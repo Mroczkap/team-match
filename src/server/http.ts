@@ -52,8 +52,7 @@ function asyncRoute(handler: (req: Request, res: Response) => Promise<void> | vo
   };
 }
 
-export function createApp(db: DB) {
-  const app = express();
+export function createApp(db: DB, app = express()) {
   app.use(express.json({ limit: "1mb" }));
 
   app.get("/api/health", (_req, res) => {
