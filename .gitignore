@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/
+data/*.db
+data/*.db-*
+.DS_Store
+*.log
+.env
+.vercel
